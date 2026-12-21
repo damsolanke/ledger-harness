@@ -1,0 +1,29 @@
+# The committed artifacts/ come from an earlier model (README, "Dev-set artifacts").
+name: ledger-harness
+model_api: google-cloud/gemini-4-neon
+install: >-
+  uv venv --python 3.12 /opt/harness/venv
+  && uv pip install --python /opt/harness/venv/bin/python -r {src}/requirements.txt
+serve: /opt/harness/venv/bin/python {src}/serve.py
+env:
+  HARNESS_SKELETONS: "1"
+  HARNESS_LEDGER: "1"
+  HARNESS_GATE: "1"
+  HARNESS_OPTIMIZE: "1"
+  HARNESS_REVIEW: "1"
+  HARNESS_REVIEW_ROUNDS: "2"
+  HARNESS_INDEX: "1"
+  HARNESS_NOTES: "1"
+  HARNESS_BUDGET: "1"
+  HARNESS_LASTGOOD: "1"
+  HARNESS_VISION: "1"
+  HARNESS_IFC_CLASH: "1"
+  HARNESS_TOKEN_BUDGET: "10000000"
+  HARNESS_TOKEN_BUDGET_LONG: "20000000"
+  HARNESS_TOTAL_TOKENS: "90000000"
+  HARNESS_DRAFT_AT: "0.25"
+  HARNESS_IMAGE_KEEP: "8"
+  HARNESS_THOUGHT_CEILING: "64000"
+  REASONING_EFFORT: "default"
+  COMPACT_AT_TOKENS: "150000"
+  MAX_OUTPUT_TOKENS: "32000"

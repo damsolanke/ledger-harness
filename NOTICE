@@ -1,0 +1,10 @@
+This repository is licensed under the MIT License (LICENSE), except for these
+files, which come from google-research/ple (commit 8320f04,
+https://github.com/google-research/ple) and remain under the Apache License,
+Version 2.0 (LICENSES/Apache-2.0.txt), Copyright 2026 Google LLC:
+
+  taskbridge.py   sample_submissions/taskbridge.py, unchanged
+  base_agent.py   sample_submissions/custom-openai/serve.py, changed: a compaction
+                  brings the prompt down to a share of the threshold and asks for
+                  its summary from a plain-text transcript; token counts are logged
+                  per request; REASONING_EFFORT=default sends no effort level
